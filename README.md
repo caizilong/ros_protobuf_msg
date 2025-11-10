@@ -2,7 +2,10 @@
 
 ```bash
 cd ~/work/ros_protobuf_msg/docker/build
+# x86
 docker build --network host -t ros_protobuf:noetic  -f ros_x86.dockerfile .
+# arm64
+docker build --network host -t ros_protobuf:noetic  -f ros_arm64.dockerfile .
 ```
 
 ## 2.进入docker容器
