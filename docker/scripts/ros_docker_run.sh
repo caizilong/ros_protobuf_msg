@@ -15,10 +15,11 @@ uid="$(id -u)"
 group="$(id -g -n)"
 gid="$(id -g)"
 
-
 echo "stop and rm docker" 
-docker stop ros_noetic_proto > /dev/null
-docker rm -v -f ros_noetic_proto > /dev/null
+
+# 修复：忽略错误，避免显示错误信息
+docker stop ros_noetic_proto > /dev/null 2>&1
+docker rm -v -f ros_noetic_proto > /dev/null 2>&1
 
 echo "start docker"
 docker run -it -d \
@@ -35,3 +36,5 @@ docker run -it -d \
 -v ${XDG_RUNTIME_DIR}:${XDG_RUNTIME_DIR} \
 --network host \
 ros_protobuf:noetic
+
+echo "Container ros_noetic_proto started successfully!"
