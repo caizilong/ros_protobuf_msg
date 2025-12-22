@@ -36,8 +36,7 @@ namespace ros {
 namespace serialization {
 // protobuffer serialization
 template <typename T>
-struct Serializer<T, typename std::enable_if<std::is_base_of<
-                         ::google::protobuf::Message, T>::value>::type> {
+struct Serializer<T, typename std::enable_if<std::is_base_of<::google::protobuf::Message, T>::value>::type> {
   template <typename Stream>
   inline static void write(Stream &stream, const T &t) {
     std::string pb_str;
@@ -63,9 +62,7 @@ struct Serializer<T, typename std::enable_if<std::is_base_of<
 
     std::string pb_str;
     if (len > 0) {
-      const char *data_ptr =
-          reinterpret_cast<const char *>(stream.advance(len));
-
+      const char *data_ptr = reinterpret_cast<const char *>(stream.advance(len));
       pb_str = std::string(data_ptr, len);
     } else {
       pb_str.clear();

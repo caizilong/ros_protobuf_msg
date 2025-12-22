@@ -42,14 +42,14 @@
 
 #include <ros/macros.h>
 
-#ifdef ROS_BUILD_SHARED_LIBS // ros is being built around shared libraries
-  #ifdef roscpp_serialization_EXPORTS // we are building a shared lib/dll
-    #define ROSCPP_SERIALIZATION_DECL ROS_HELPER_EXPORT
-  #else // we are using shared lib/dll
-    #define ROSCPP_SERIALIZATION_DECL ROS_HELPER_IMPORT
+#ifdef ROS_BUILD_SHARED_LIBS  // 如果编译动态库
+  #ifdef roscpp_serialization_EXPORTS  // 如果正在编译这个库（不是使用它）
+    #define ROSCPP_SERIALIZATION_DECL ROS_HELPER_EXPORT  // 导出符号
+  #else  // 如果在其他项目中使用这个库
+    #define ROSCPP_SERIALIZATION_DECL ROS_HELPER_IMPORT  // 导入符号
   #endif
-#else // ros is being built around static libraries
-  #define ROSCPP_SERIALIZATION_DECL
+#else  // 如果编译静态库
+  #define ROSCPP_SERIALIZATION_DECL  // 不需要导出/导入声明
 #endif
 
 #endif /* ROSCPP_SERIALIZATION_MACROS_HPP_ */
